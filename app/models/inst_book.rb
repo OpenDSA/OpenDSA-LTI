@@ -178,7 +178,7 @@ class InstBook < ApplicationRecord
       json.set! :last_compiled, self.last_compiled.try(:strftime, "%Y-%m-%d %H:%m:%S")
       options = self.options
       if options != nil && options != "null"
-        options = eval(options)
+        options = JSON.parse(options)
         options.each do |key, value|
           json.set! key, value
         end
@@ -236,8 +236,7 @@ class InstBook < ApplicationRecord
 
                                   options = inst_book_section_exercise.options
                                   if options != nil && options != "null"
-                                    # FIXME: shouldn't eval() here be JSON.parse()?
-                                    json.set! :exer_options, eval(options)
+                                    json.set! :exer_options, JSON.parse(options)
                                   end
                                 end
                               end

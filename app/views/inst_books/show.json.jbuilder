@@ -5,7 +5,7 @@ json.set! :last_compiled, @inst_book.last_compiled.try(:strftime, "%Y-%m-%d %H:%
 
 options = @inst_book.options
 if options != nil && options != "null"
-  options = eval(options)
+  options = JSON.parse(options)
   options.each do |key, value|
     json.set! key, value
   end
@@ -76,7 +76,6 @@ json.chapters do
                           json.set! :threshold, inst_book_section_exercise.threshold.to_f
                           options = inst_book_section_exercise.options
                           if !options.blank? && options != "null"
-                            # FIXME: shouldn't eval() here be JSON.parse()?
                             json.set! :exer_options, JSON.parse(options)
                           end
                         end
