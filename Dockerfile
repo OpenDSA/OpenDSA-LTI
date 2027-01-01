@@ -1,3 +1,9 @@
+FROM --platform=$BUILDPLATFORM debian:bookworm-slim AS ca-certs
+RUN apt-get update -qq \
+  && apt-get install -y --no-install-recommends ca-certificates \
+  && test -f /etc/ssl/certs/SSL.com_TLS_ECC_Root_CA_2022.pem \
+  && rm -rf /var/lib/apt/lists/*
+
 FROM docker.io/bitnamilegacy/ruby:2.7
 
 MAINTAINER Jihane Najdi <jnajdi@vt.edu>
@@ -26,6 +32,13 @@ RUN echo "deb http://archive.debian.org/debian bullseye main" > /etc/apt/sources
   && apt-get install -y libyaml-dev libevent-dev libxml2 libffi-dev libxslt-dev libmariadb-dev-compat libmariadb-dev \
   && apt-get install -y shared-mime-info \
   && rm -rf /var/apt/lists/*
+
+RUN rm -rf /usr/share/ca-certificates
+COPY --from=ca-certs /usr/share/ca-certificates /usr/share/ca-certificates
+COPY --from=ca-certs /etc/ca-certificates.conf /etc/ca-certificates.conf
+RUN update-ca-certificates --fresh \
+  && ln -sf /etc/ssl/certs/ca-certificates.crt /usr/lib/ssl/cert.pem
+ENV SSL_CERT_FILE=/etc/ssl/certs/ca-certificates.crt
 
 # RUN printf 'Package: nodejs\nPin: origin deb.nodesource.com\nPin-Priority: 1001' > /etc/apt/preferences.d/nodesource \
 #   && curl -sL https://deb.nodesource.com/setup_18.x | bash -\
