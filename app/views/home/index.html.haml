@@ -1,3 +1,14 @@
+.alert.alert-warning{ role: 'alert' }
+  %i.fa.fa-exclamation-triangle{ aria: { hidden: true } }
+  %strong Notice:
+  We are currently making updates to OpenDSA.
+  You may experience brief interruptions or minor issues while this work is underway.
+  In particular, we expect that Canvas courses will only work in the course shell they are compiled in, and that if you copy a course in Canvas, the OpenDSA exercises will not work.
+  Instead, you should create a new course in OpenDSA for the new semester.
+  If you run into any problems or have questions, please contact us at
+  = succeed '.' do
+    %a.alert-link{ href: 'mailto:opendsa@cs.vt.edu' } opendsa@cs.vt.edu
+
 .cta
   .row
     .pitch.col-md-6.col-md-offset-3
